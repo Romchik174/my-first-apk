@@ -26,6 +26,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Build debug APK with detailed logs
+        # Добавляем флаги --stacktrace и --info, чтобы увидеть реальную ошибку
+        run: gradle assembleDebug --stacktrace --info
+        
         # Запускаем сборку. Из-за timeout-minutes она не оборвется раньше времени.
         run: gradle assembleDebug
