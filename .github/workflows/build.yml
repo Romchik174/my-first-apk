@@ -26,4 +26,5 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        # ВОТ ЗДЕСЬ ИЗМЕНЕНИЕ: запускаем просто 'gradle', а не './gradlew'
+        run: gradle assembleDebug
