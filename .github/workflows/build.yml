@@ -26,6 +26,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK with detailed logs
-        # ЕДИНСТВЕННАЯ команда run. Флаги покажут настоящую ошибку, если сборка упадет.
-        run: gradle assembleDebug --stacktrace --info
+      - name: Build debug APK with MAXIMUM logs
+        run: |
+          echo "=== STARTING BUILD WITH FULL DEBUG ==="
+          gradle assembleDebug --stacktrace --debug --console=plain
+          echo "=== BUILD FINISHED ==="
+          
