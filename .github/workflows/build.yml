@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60  # <--- ЭТО ГЛАВНОЕ ИЗМЕНЕНИЕ: даем сборке 60 минут
 
     steps:
       - name: Checkout repository
@@ -26,5 +27,5 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        # ВОТ ЗДЕСЬ ИЗМЕНЕНИЕ: запускаем просто 'gradle', а не './gradlew'
+        # Запускаем сборку. Из-за timeout-minutes она не оборвется раньше времени.
         run: gradle assembleDebug
